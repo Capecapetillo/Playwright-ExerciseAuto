@@ -2,8 +2,8 @@ const { test, expect } = require('@playwright/test');
 const { POMManager } = require('../pages/POMManager');
 
 const BASE_URL = 'https://automationexercise.com/';
-const EMAIL = 'Onetest@test12.com';
-const PASSWORD = 'Onetes12test';
+const EMAIL = process.env.TEST_EMAIL || 'Onetest@test12.com';
+const PASSWORD = process.env.TEST_PASSWORD || 'Onetes12test';
 
 // Reusable login helper function
 async function login(page){
