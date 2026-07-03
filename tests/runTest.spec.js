@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { POMManager } = require('../pages/POMManager');
 
-const BASE_URL = 'https://automationexercise.com/';
+const BASE_URL = 'https://automationexercise.com/login';
 const EMAIL = process.env.TEST_EMAIL || 'Onetest@test12.com';
 const PASSWORD = process.env.TEST_PASSWORD || 'Onetes12test';
 
