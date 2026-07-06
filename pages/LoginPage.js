@@ -10,7 +10,7 @@ class LoginPage{
     }
 
     async goTo(baseUrl){
-        await this.page.goto(`${baseUrl}/login`)
+        await this.page.goto(`/login`)
     }
 
     async login (email, password){
