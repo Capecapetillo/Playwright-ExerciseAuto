@@ -52,3 +52,21 @@ test('Add "Stylish Dress" to cart directly from Home Page and verify', async ({p
     await homePage.clickToViewCart();
 });
 
+test('Search for a product on the products page and verify the results', async ({page}) =>{
+    // 1. Log in using your helper function
+        await login(page);
+        // 2. Grab the Page Object instances from the POMManager
+    const pm = new POMManager(page);
+    const homePage = pm.getHomePage();
+    const productsPage = pm.getProductsPage();
+    // 3. Click the 'Products' navigation link using your exact POM method
+    await homePage.clickProductsLink();
+    await expect(page).toHaveURL(/.*products/);
+    //4. Use your clean ProductsPage POM methods to search for a product
+    await productsPage.searchForProduct('Jeans');
+    // 5. Assertions using your existing and new POM locators
+    await expect(productsPage.searchedTitle).toBeVisible();
+    await productsPage.waitForProductsToLoad(); // Reusing your existing method
+    await expect(productsPage.productContainer.filter({ hasText: 'Jeans' }).first()).toBeVisible();
+
+    });

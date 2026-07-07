@@ -16,6 +16,9 @@ class HomePage {
         this.cartModal = page.locator('.modal-content');
         //Chain it! Look for the "View Cart" link ONLY inside that modal container
         this.viewCartModalLink = this.cartModal.getByRole('link', { name: 'View Cart' });
+        //selecting products link on home page
+        this.productsLinkonHome = page.getByRole('link', { name: 'Products' });
+
     }   
 
     async clickOnmanLink(){
@@ -43,5 +46,8 @@ class HomePage {
         await this.viewCartModalLink.click();
     }
    
+    async clickProductsLink(){
+        await this.productsLinkonHome.click();
+    }
 }
 module.exports = { HomePage };
